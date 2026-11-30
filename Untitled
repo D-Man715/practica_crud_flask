@@ -1,0 +1,3 @@
+git add .
+git commit -m "Agrega README con datos del estudiante"
+git push
