@@ -1,0 +1,13 @@
+PRACTICA Nro2 - CRUD con Flask (INF-133)
+
+Requisitos: Python 3.10+, XAMPP (Apache y MySQL iniciados).
+
+1. En phpMyAdmin, importar academico.sql (crea la base "academico" y las tablas).
+2. En la carpeta del proyecto:
+     python -m venv venv
+     venv\Scripts\activate          (Linux/Mac: source venv/bin/activate)
+     pip install -r requirements.txt
+3. Ejecutar:  python app.py
+4. Abrir http://127.0.0.1:5000
+
+Conexion: host localhost, usuario root, sin contrasena, base "academico".

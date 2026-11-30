@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h2>{{ titulo }}</h2>
+<form method="post" class="mt-3" style="max-width: 600px;">
+  <div class="mb-3">
+    <label class="form-label" for="nombre">Nombre</label>
+    <input class="form-control" id="nombre" name="nombre" maxlength="80" required value="{{ datos.nombre }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="apellido">Apellido</label>
+    <input class="form-control" id="apellido" name="apellido" maxlength="80" required value="{{ datos.apellido }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="correo">Correo</label>
+    <input class="form-control" id="correo" name="correo" maxlength="120" required value="{{ datos.correo }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="carrera_id">Carrera</label>
+    <select class="form-select" id="carrera_id" name="carrera_id" required>
+      <option value="">-- Seleccione --</option>
+      {% for c in carreras %}
+        <option value="{{ c.id }}" {{ 'selected' if datos.carrera_id|string == c.id|string }}>{{ c.nombre }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="btn btn-primary">Guardar</button>
+  <a class="btn btn-secondary" href="{{ url_for('listar_estudiantes') }}">Cancelar</a>
+</form>
+{% endblock %}

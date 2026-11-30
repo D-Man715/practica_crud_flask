@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Carreras</h2>
+  <a class="btn btn-success" href="{{ url_for('crear_carrera') }}">Nueva carrera</a>
+</div>
+<table class="table table-striped align-middle">
+  <thead><tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Estudiantes</th><th>Acciones</th></tr></thead>
+  <tbody>
+  {% for c in carreras %}
+    <tr>
+      <td>{{ c.id }}</td>
+      <td><a href="{{ url_for('detalle_carrera', id=c.id) }}">{{ c.nombre }}</a></td>
+      <td>{{ c.descripcion or '' }}</td>
+      <td>{{ c.total_estudiantes }}</td>
+      <td class="d-flex gap-2">
+        <a class="btn btn-sm btn-primary" href="{{ url_for('editar_carrera', id=c.id) }}">Editar</a>
+        <form method="post" action="{{ url_for('eliminar_carrera', id=c.id) }}"
+              onsubmit="return confirm('¿Eliminar la carrera {{ c.nombre|e }}?');">
+          <button class="btn btn-sm btn-danger">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="5" class="text-center text-muted">No hay carreras registradas.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
